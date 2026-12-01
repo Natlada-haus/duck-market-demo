@@ -1,7 +1,7 @@
-# ตลาดริมบึง — เดโมสั้น
+# ตลาดริมบึง
 
-เดโมเล่นได้บนเว็บ ภาพใช้สไตล์ 3D-A ที่พี่นัดดาให้เทียบไว้ ไม่ได้ขึ้นสโตร์จริง
+ร้านค้าเป็ดริมบึง — a short cozy shop-owner demo.
 
-เล่น: เปิดร้าน → ลูกค้า 3 คน → เติมของบนชั้น (แตะหรือลากจากลัง) → นับเงินทอน (ไม่จับเวลา) → ปิดร้านและดูสรุปวัน
+Play: drag to look around the shop, pinch or scroll to zoom, tap a crate then a shelf to stock, tap a shelf item to serve, then count change at the till.
 
-รันในเครื่อง: เปิดโฟลเดอร์นี้ด้วยเว็บเซิร์ฟเวอร์ เช่น `python3 -m http.server 8080` แล้วไปที่ http://localhost:8080/
+This is a first animated 3D build (three.js, vendored locally). Working title, not locked.

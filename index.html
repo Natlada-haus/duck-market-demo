@@ -6,84 +6,85 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FFF3DC">
-<meta name="description" content="ตลาดริมบึง — เดโมร้านค้าเป็ด (ยังไม่ใช่เวอร์ชันจริง)">
-<title>ตลาดริมบึง — เดโม</title>
+<meta name="description" content="ตลาดริมบึง — ร้านค้าเป็ดริมบึง">
+<title>ตลาดริมบึง</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"./js/vendor/three.module.min.js"}}
+</script>
 </head>
 <body>
+<canvas id="view"></canvas>
+
 <div id="app">
-  <!-- TITLE -->
-  <section id="scr-title" class="screen on">
-    <img class="hero" src="assets/img/title-hero.jpg" alt="">
+  <section id="scr-title" class="overlay title-ov on">
     <div class="title-block">
-      <p class="eyebrow">เดโมสั้น  ·  ชื่อยังไม่ล็อก</p>
+      <p class="eyebrow">ร้านค้าเป็ดริมบึง</p>
       <h1>ตลาดริมบึง</h1>
       <p class="lede">เปิดร้าน เติมของ เก็บเงินทอน แล้วปิดร้านเมื่อฟ้าเริ่มเย็น</p>
+      <p class="hint cam-hint">ลากเพื่อมองร้าน  ·  หยิบสองนิ้วเพื่อซูม</p>
     </div>
     <button id="btn-start" class="btn main" type="button">เปิดร้าน</button>
-    <button id="btn-opening-set" class="btn ghost" type="button" disabled>ชุดเปิดร้าน ฿199 · เร็ว ๆ นี้</button>
   </section>
 
-  <!-- SHOP -->
-  <section id="scr-shop" class="screen">
-    <img class="shop-bg" src="assets/img/shop-3d-a.jpg" alt="">
-    <div id="shutter" class="shutter"></div>
+  <section id="scr-shop" class="overlay shop-ov">
     <header class="hud">
       <div class="pill" id="hud-day">วัน 1  ·  <span id="hud-phase">เช้า</span></div>
-      <div class="pill baht" id="hud-baht">฿ 0</div>
+      <button id="shop-sign" class="sign closed" type="button" aria-label="ป้ายร้าน">ปิด</button>
+      <div class="pill baht" id="hud-baht"><span class="money" aria-label="0 บาท"><span class="thb" aria-hidden="true"></span>0</span></div>
     </header>
-    <button id="btn-open-shutter" class="btn main shutter-cta" type="button">แตะเพื่อเปิดประตูร้าน</button>
+    <button id="btn-open-shutter" class="btn main shutter-cta hide" type="button">แตะเพื่อเปิดป้ายร้าน</button>
 
     <aside id="order-card" class="card order hide">
       <p class="who" id="order-who"></p>
+      <p class="speech" id="order-speech"></p>
       <div class="wants" id="order-wants"></div>
-      <p class="hint" id="order-hint">เติมของบนชั้น แล้วแตะสินค้าให้ลูกค้า</p>
+      <p class="hint" id="order-hint">แตะของในลัง แล้วแตะช่องว่างบนชั้น</p>
     </aside>
 
     <div id="event-toast" class="toast hide"></div>
-
-    <div id="play-dock" class="dock hide">
-      <div class="shelf-row" id="shelf"></div>
-      <p class="dock-lab">ลังของ  ·  ลากหรือแตะแล้วแตะชั้น</p>
-      <div class="crate-row" id="crate"></div>
-    </div>
+    <p id="cam-fab" class="cam-fab hide">ลากเพื่อมอง  ·  แตะของในร้าน</p>
   </section>
 
-  <!-- TILL -->
-  <section id="scr-till" class="screen">
-    <img class="shop-bg dim" src="assets/img/shop-3d-a.jpg" alt="">
+  <section id="scr-till" class="overlay till-ov">
     <header class="hud">
       <div class="pill">ลิ้นชักเงิน</div>
       <div class="pill baht" id="till-need"></div>
     </header>
     <div class="till-card card">
       <p class="who" id="till-who"></p>
+      <p class="speech" id="till-speech"></p>
       <div class="till-rows">
         <div><span>ยอด</span><b id="till-total"></b></div>
         <div><span>รับมา</span><b id="till-paid"></b></div>
-        <div class="emph"><span>ทอน</span><b id="till-change"></b></div>
-        <div><span>ที่นับได้</span><b id="till-given">฿ 0</b></div>
+        <div class="emph"><span>ทอนที่ต้องให้</span><b id="till-change"></b></div>
+        <div><span>ที่นับได้</span><b id="till-given"><span class="money" aria-label="0 บาท"><span class="thb" aria-hidden="true"></span>0</span></b></div>
       </div>
-      <p class="hint">นับเงินทอนให้ครบ  ·  ไม่จับเวลา</p>
+      <p class="hint till-helper" id="till-helper">นับเงินทอนให้ครบ</p>
     </div>
     <div class="denoms" id="denoms"></div>
     <div class="till-actions">
       <button id="btn-till-reset" class="btn ghost" type="button">นับใหม่</button>
-      <button id="btn-till-ok" class="btn main" type="button" disabled>ส่งเงินทอน</button>
+      <button id="btn-till-ok" class="btn main is-off" type="button" disabled>ส่งเงินทอน</button>
     </div>
   </section>
 
-  <!-- DAY CARD -->
-  <section id="scr-day" class="screen">
+  <section id="scr-day" class="overlay day-ov">
     <div class="day-card card">
-      <p class="eyebrow">ปิดร้านแล้ว</p>
-      <h2>สรุปวัน 1</h2>
+      <p class="eyebrow" id="day-kicker">ปิดร้านแล้ว</p>
+      <h2 id="day-title">สรุปวัน 1</h2>
+      <p class="goal" id="day-goal"></p>
+      <div class="stars" id="day-stars" aria-hidden="true"></div>
       <ul id="day-stats"></ul>
-      <p class="stamp" id="day-stamp">เปิดร้านวันแรก</p>
-      <button id="btn-replay" class="btn main" type="button">เล่นอีกครั้ง</button>
+      <p class="stamp" id="day-stamp"></p>
+      <p class="unlock hide" id="day-unlock"></p>
+      <button id="btn-replay" class="btn main" type="button">เปิดร้านพรุ่งนี้</button>
     </div>
   </section>
 </div>
-<script src="js/game.js"></script>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
