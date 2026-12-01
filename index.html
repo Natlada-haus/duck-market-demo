@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFF3DC">
+<meta name="description" content="ตลาดริมบึง — เดโมร้านค้าเป็ด (ยังไม่ใช่เวอร์ชันจริง)">
+<title>ตลาดริมบึง — เดโม</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- TITLE -->
+  <section id="scr-title" class="screen on">
+    <img class="hero" src="assets/img/title-hero.jpg" alt="">
+    <div class="title-block">
+      <p class="eyebrow">เดโมสั้น  ·  ชื่อยังไม่ล็อก</p>
+      <h1>ตลาดริมบึง</h1>
+      <p class="lede">เปิดร้าน เติมของ เก็บเงินทอน แล้วปิดร้านเมื่อฟ้าเริ่มเย็น</p>
+    </div>
+    <button id="btn-start" class="btn main" type="button">เปิดร้าน</button>
+    <button id="btn-opening-set" class="btn ghost" type="button" disabled>ชุดเปิดร้าน ฿199 · เร็ว ๆ นี้</button>
+  </section>
+
+  <!-- SHOP -->
+  <section id="scr-shop" class="screen">
+    <img class="shop-bg" src="assets/img/shop-3d-a.jpg" alt="">
+    <div id="shutter" class="shutter"></div>
+    <header class="hud">
+      <div class="pill" id="hud-day">วัน 1  ·  <span id="hud-phase">เช้า</span></div>
+      <div class="pill baht" id="hud-baht">฿ 0</div>
+    </header>
+    <button id="btn-open-shutter" class="btn main shutter-cta" type="button">แตะเพื่อเปิดประตูร้าน</button>
+
+    <aside id="order-card" class="card order hide">
+      <p class="who" id="order-who"></p>
+      <div class="wants" id="order-wants"></div>
+      <p class="hint" id="order-hint">เติมของบนชั้น แล้วแตะสินค้าให้ลูกค้า</p>
+    </aside>
+
+    <div id="event-toast" class="toast hide"></div>
+
+    <div id="play-dock" class="dock hide">
+      <div class="shelf-row" id="shelf"></div>
+      <p class="dock-lab">ลังของ  ·  ลากหรือแตะแล้วแตะชั้น</p>
+      <div class="crate-row" id="crate"></div>
+    </div>
+  </section>
+
+  <!-- TILL -->
+  <section id="scr-till" class="screen">
+    <img class="shop-bg dim" src="assets/img/shop-3d-a.jpg" alt="">
+    <header class="hud">
+      <div class="pill">ลิ้นชักเงิน</div>
+      <div class="pill baht" id="till-need"></div>
+    </header>
+    <div class="till-card card">
+      <p class="who" id="till-who"></p>
+      <div class="till-rows">
+        <div><span>ยอด</span><b id="till-total"></b></div>
+        <div><span>รับมา</span><b id="till-paid"></b></div>
+        <div class="emph"><span>ทอน</span><b id="till-change"></b></div>
+        <div><span>ที่นับได้</span><b id="till-given">฿ 0</b></div>
+      </div>
+      <p class="hint">นับเงินทอนให้ครบ  ·  ไม่จับเวลา</p>
+    </div>
+    <div class="denoms" id="denoms"></div>
+    <div class="till-actions">
+      <button id="btn-till-reset" class="btn ghost" type="button">นับใหม่</button>
+      <button id="btn-till-ok" class="btn main" type="button" disabled>ส่งเงินทอน</button>
+    </div>
+  </section>
+
+  <!-- DAY CARD -->
+  <section id="scr-day" class="screen">
+    <div class="day-card card">
+      <p class="eyebrow">ปิดร้านแล้ว</p>
+      <h2>สรุปวัน 1</h2>
+      <ul id="day-stats"></ul>
+      <p class="stamp" id="day-stamp">เปิดร้านวันแรก</p>
+      <button id="btn-replay" class="btn main" type="button">เล่นอีกครั้ง</button>
+    </div>
+  </section>
+</div>
+<script src="js/game.js"></script>
+</body>
+</html>
